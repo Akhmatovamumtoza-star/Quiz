@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz O'yini</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 flex items-center justify-center p-4">
+  
+  <!-- Bosh Sahifa -->
+  <div id="startPage" class="max-w-md w-full">
+    <div class="card bg-base-200 shadow-2xl">
+      <div class="card-body text-center">
+        <h1 class="text-5xl font-bold text-primary mb-4">🎮 QUIZ</h1>
+        <p class="text-lg opacity-70 mb-6">O'z bilimingizni sinab ko'ring!</p>
+        
+        <div class="alert">
+          <div class="text-left w-full">
+            <p class="font-bold mb-2">📊 Qoidalar:</p>
+            <p>✅ To'g'ri javob: <span class="text-success font-bold">+100$</span></p>
+            <p>❌ Noto'g'ri javob: <span class="text-error font-bold">-50$ va -1 Jon</span></p>
+            <p>❤️ Jami: <span class="text-error font-bold">3 ta jon</span></p>
+            <p>🏆 Maqsad: <span class="text-warning font-bold">30 ta savol</span></p>
+          </div>
+        </div>
+
+        <input 
+          type="text" 
+          id="nameInput" 
+          placeholder="Ismingizni kiriting..." 
+          class="input input-bordered input-primary w-full"
+          maxlength="15"
+        />
+        
+        <button onclick="start()" class="btn btn-primary btn-lg w-full">
+          🚀 BOSHLASH
+        </button>
+
+        <div class="divider">TOP O'YINCHILAR</div>
+        <div id="topPlayers" class="text-sm space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O'yin Sahifasi -->
+  <div id="gamePage" class="max-w-4xl w-full hidden">
+    <div class="card bg-base-200 shadow-xl mb-4">
+      <div class="card-body p-4">
+        <div class="flex justify-between items-center flex-wrap gap-3">
+          <div class="badge badge-lg gap-2">👤 <span id="name"></span></div>
+          <div class="badge badge-success badge-lg gap-2">💰 <span id="money">0$</span></div>
+          <div class="badge badge-error badge-lg gap-2">❤️ <span id="lives">3</span></div>
+          <div class="badge badge-primary badge-lg gap-2">📊 <span id="progress">1/30</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-base-200 shadow-2xl mb-4">
+      <div class="card-body">
+        <div class="badge badge-primary mb-3">Savol <span id="qNum">1</span></div>
+        <h2 id="question" class="text-2xl font-bold text-center min-h-[80px] flex items-center justify-center"></h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <button onclick="check(0)" class="btn btn-lg btn-outline h-auto min-h-[70px] text-lg"></button>
+      <button onclick="check(1)" class="btn btn-lg btn-outline h-auto min-h-[70px] text-lg"></button>
+      <button onclick="check(2)" class="btn btn-lg btn-outline h-auto min-h-[70px] text-lg"></button>
+      <button onclick="check(3)" class="btn btn-lg btn-outline h-auto min-h-[70px] text-lg"></button>
+    </div>
+  </div>
+
+  <!-- Game Over -->
+  <div id="overPage" class="max-w-md w-full hidden">
+    <div class="card bg-base-200 shadow-2xl">
+      <div class="card-body text-center">
+        <div class="text-6xl mb-4">💀</div>
+        <h1 class="text-4xl font-bold text-error mb-4">GAME OVER</h1>
+        <div class="alert alert-error mb-4">
+          <div>
+            <p class="text-3xl font-bold" id="overMoney">0$</p>
+            <p id="overScore">0 ta to'g'ri</p>
+          </div>
+        </div>
+        <button onclick="restart()" class="btn btn-primary btn-lg w-full mb-2">🔄 QAYTA</button>
+        <button onclick="home()" class="btn btn-outline btn-lg w-full">🏠 BOSH SAHIFA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- G'alaba -->
+  <div id="winPage" class="max-w-md w-full hidden">
+    <div class="card bg-base-200 shadow-2xl">
+      <div class="card-body text-center">
+        <div class="text-6xl mb-4">🏆</div>
+        <h1 class="text-4xl font-bold text-success mb-4">G'ALABA!</h1>
+        <div class="alert alert-success mb-4">
+          <div>
+            <p class="text-4xl font-bold" id="winMoney">0$</p>
+            <p id="winScore">0/30 to'g'ri</p>
+          </div>
+        </div>
+        <div class="divider">REYTING</div>
+        <div id="winPlayers" class="text-sm space-y-2 mb-4"></div>
+        <button onclick="restart()" class="btn btn-primary btn-lg w-full mb-2">🔄 QAYTA</button>
+        <button onclick="home()" class="btn btn-outline btn-lg w-full">🏠 BOSH SAHIFA</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
